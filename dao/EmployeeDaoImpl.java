@@ -82,10 +82,11 @@ public class EmployeeDaoImpl implements EmployeeDao{
 	public void update(Employee employee) throws EmployeeNotFoundException {
 		
 		String sql="update Employees set name=?,department=?,salary=? where id=?";
-		
+		boolean notfound=true;
 		List<Employee>list=findAll();
 		for(Employee em:list) {
 			if(em.getId()==employee.getId()) {
+				notfound=false;
 				try(Connection con=DBConnectionUtil.getConnection();PreparedStatement ps=con.prepareStatement(sql)){
 					
 					
@@ -103,12 +104,13 @@ public class EmployeeDaoImpl implements EmployeeDao{
 				}
 				
 			}
-			else {
-				throw new EmployeeNotFoundException("Employee with ID " + employee.getId() + " not found.");
-			}
+			
 				
 		}
-
+			if(notfound) {
+				throw new EmployeeNotFoundException("Employee with ID " + employee.getId() + " not found.");
+			}
+		
 		
 		
 	}
